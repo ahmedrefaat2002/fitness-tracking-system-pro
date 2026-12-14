@@ -1,0 +1,603 @@
+
+:root {
+    --bg: #090909;
+    --panel: #151515;
+    --panel2: #202020;
+    --text: #f4f7fb;
+    --muted: #aaaeb3;
+    --green: #16833d;
+    --green-light: #43c66a;
+    --red: #d52d3a;
+    --border: #343434;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    animation: page-enter .55s ease both;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #0d0d0d;
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 20px;
+    line-height: 1.25;
+    margin-bottom: 30px;
+}
+
+.logo span {
+    color: var(--green-light);
+    display: block;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 14px;
+    border-radius: 9px;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: #fff;
+    background: var(--green);
+    transform: translateX(4px);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+    width: calc(100% - 245px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.topbar p,
+.stat-card span,
+small {
+    color: var(--muted);
+}
+
+.profile {
+    background: var(--green);
+    color: #fff;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+section {
+    margin-bottom: 55px;
+    scroll-margin-top: 25px;
+}
+
+section > h2 {
+    margin-bottom: 22px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.stat-card,
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    animation: rise-in .45s ease both;
+}
+
+.stat-card:hover,
+.panel:hover {
+    border-color: #3c6747;
+    transform: translateY(-2px);
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 15px 0 8px;
+    color: var(--green-light);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel h3 {
+    margin-bottom: 20px;
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--panel2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.progress-bar div {
+    height: 100%;
+    width: 0;
+    background: var(--green);
+    transition: width .3s;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    margin: 15px 0 8px;
+}
+
+input,
+select {
+    width: 100%;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--green);
+}
+
+button,
+.button {
+    background: var(--green);
+    border: none;
+    color: #fff;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover,
+.button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(22, 131, 61, .22);
+}
+
+.secondary-button {
+    background: #982631;
+}
+
+.secondary-button:hover {
+    box-shadow: 0 7px 20px rgba(213, 45, 58, .24);
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.program-grid button {
+    min-height: 65px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--green-light);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+#programDays {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.day-card {
+    background: var(--panel2);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.day-card h4 {
+    color: var(--green-light);
+    margin-bottom: 8px;
+}
+
+#foodDatabase {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.food-card {
+    background: var(--panel2);
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.food-card p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+#cameraResult,
+#workoutHistory {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+}
+
+.hidden {
+    display: none !important;
+}
+
+textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    outline: none;
+}
+
+.correction {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.card-grid .food-card,
+.card-grid .day-card,
+.achievement-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.achievement-card.done {
+    border-color: var(--green-light);
+}
+
+.coach-answer,
+.metric-list,
+#sleepHistory,
+#measurementHistory,
+#activityHistory {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.metric-list strong {
+    color: var(--green-light);
+}
+
+.muscle-map {
+    min-height: 360px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(22,131,61,.15), transparent 58%),
+        radial-gradient(circle at center, #202020 0, #101010 58%, #090909 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    animation: soft-glow 4s ease-in-out infinite alternate;
+}
+
+.anatomy-svg {
+    display: block;
+    width: min(100%, 300px);
+    height: 390px;
+    margin: 0 auto;
+}
+
+.anatomy-base {
+    fill: #252a28;
+    stroke: #707873;
+    stroke-width: 3;
+}
+
+.anatomy-limb {
+    fill: none;
+    stroke: #707873;
+    stroke-width: 20;
+    stroke-linecap: round;
+}
+
+.anatomy-region {
+    fill: #8d2932;
+    stroke: #e25a5e;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: fill .2s ease, filter .2s ease;
+}
+
+.anatomy-region:hover,
+.anatomy-region.selected {
+    fill: #198a45;
+    filter: drop-shadow(0 0 7px rgba(67, 198, 106, .7));
+}
+
+.anatomy-region-line {
+    fill: none;
+    stroke-width: 22;
+    stroke-linecap: round;
+}
+
+.muscle-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+}
+
+.muscle-chip {
+    padding: 8px 11px;
+    font-size: 12px;
+}
+
+.muscle-chip.selected {
+    background: var(--green);
+    box-shadow: 0 0 12px rgba(67, 198, 106, .35);
+}
+
+.safety-note {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.roadmap-card {
+    background: linear-gradient(145deg, #191919, #101010);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green-light);
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform .22s ease, border-color .22s ease;
+}
+
+.roadmap-card:nth-child(even) {
+    border-left-color: var(--red);
+}
+
+.roadmap-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--green-light);
+}
+
+.roadmap-card h3 {
+    margin-bottom: 10px;
+}
+
+.roadmap-card p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+#formCamera {
+    width: 100%;
+    min-height: 180px;
+    max-height: 280px;
+    object-fit: cover;
+    background: #080808;
+    border-radius: 10px;
+}
+
+.safety-note {
+    color: #ff9a9f;
+}
+
+#playlist audio {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#shoppingList {
+    margin: 12px 0 0 20px;
+    line-height: 1.8;
+}
+
+@keyframes page-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes rise-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes soft-glow {
+    from { box-shadow: inset 0 0 18px rgba(22, 131, 61, .06); }
+    to { box-shadow: inset 0 0 34px rgba(22, 131, 61, .16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media(max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .program-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .roadmap {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .app {
+        display: block;
+    }
+
+    .main {
+        margin: 0;
+        padding: 18px;
+        width: 100%;
+    }
+
+    .content-grid,
+    .stats-grid,
+    #programDays {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .roadmap {
+        grid-template-columns: 1fr;
+    }
+}

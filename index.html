@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracking System</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">FITNESS<span>TRACKING</span></h2>
+            <nav>
+                <a href="#dashboard" class="active">▦ Dashboard</a>
+                <a href="#coach">✦ AI Fitness Coach</a>
+                <a href="#nutrition">🥗 Nutrition & Scanner</a>
+                <a href="#meal-planner">🍽 Meal Planner</a>
+                <a href="#programs">🏋 Workout Programs</a>
+                <a href="#custom-workout">＋ Custom Workout</a>
+                <a href="#exercise-library">📚 Exercise Library</a>
+                <a href="#workout-history">🕘 Workout History</a>
+                <a href="#measurements">📏 Body Measurements</a>
+                <a href="#analytics">📈 Progress Analytics</a>
+                <a href="#wellness">💧 Water & Sleep</a>
+                <a href="#challenges">🏆 Challenges</a>
+                <a href="#social">👥 Social Community</a>
+                <a href="#muscles">🦴 Muscle Anatomy</a>
+                <a href="#recovery">❤️ Smart Recovery</a>
+                <a href="#gym">🏢 Gym Management</a>
+                <a href="#tools">🎧 Smart Training Tools</a>
+                <a href="#roadmap">🗺 Development Roadmap</a>
+                <a href="#settings">⚙ Settings & Profile</a>
+            </nav>
+        </div>
+        <div class="sidebar-bottom">
+            <strong>FITNESS TRACKING SYSTEM</strong>
+            <small>Developed by Ahmed Refaat</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome back! Let's reach your goals.</p>
+            </div>
+            <div class="profile">AR</div>
+        </header>
+
+        <section id="dashboard">
+            <h2>Today's Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card"><span>Calories consumed</span><h2 id="dashCalories">0</h2><small>kcal</small></div>
+                <div class="stat-card"><span>Protein intake</span><h2 id="dashProtein">0 g</h2><small id="proteinTarget">Target: 150 g</small></div>
+                <div class="stat-card"><span>Carbohydrates</span><h2 id="dashCarbs">0 g</h2><small id="carbsTarget">Daily intake</small></div>
+                <div class="stat-card"><span>Fats</span><h2 id="dashFat">0 g</h2><small id="fatTarget">Daily intake</small></div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><span>Calories burned</span><h2 id="dashBurned">0</h2><small>kcal today</small></div>
+                <div class="stat-card"><span>Current weight</span><h2 id="dashWeight">--</h2><small>kg</small></div>
+                <div class="stat-card"><span>Target weight</span><h2 id="dashTargetWeight">70</h2><small>kg</small></div>
+                <div class="stat-card"><span>Water intake</span><h2 id="dashWater">0 ml</h2><small id="waterTarget">Goal: 2500 ml</small></div>
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Today's calorie goal</h3>
+                    <h1 id="calorieProgress">0 / 2500</h1>
+                    <div class="progress-bar"><div id="calorieBar"></div></div>
+                    <p id="calorieRemaining">2500 kcal remaining</p>
+                </div>
+                <div class="panel">
+                    <h3>Today's workout</h3>
+                    <p id="workoutStatus">No workout recorded yet.</p>
+                    <a href="#programs" class="button">Choose workout</a>
+                </div>
+            </div>
+            <div class="content-grid">
+                <div class="panel"><h3>Weekly progress</h3><canvas id="weeklyChart"></canvas></div>
+                <div class="panel"><h3>Monthly statistics</h3><div id="monthlyStats" class="metric-list"></div></div>
+            </div>
+        </section>
+
+        <section id="coach">
+            <h2>AI Fitness Coach</h2>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Ask your coach</h3>
+                    <textarea id="coachQuestion" placeholder="Ask about nutrition, training, recovery, or your goals..."></textarea>
+                    <button onclick="askCoach()">Get guidance</button>
+                </div>
+                <div class="panel"><h3>Coach advice</h3><div id="coachAnswer" class="coach-answer">Add today's stats, then ask about your next step.</div></div>
+            </div>
+        </section>
+
+        <section id="nutrition">
+            <h2>Nutrition & Food Scanner</h2>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Add food from database</h3>
+                    <label>Search food</label><input id="foodSearch" placeholder="Chicken breast, rice, eggs...">
+                    <label>Choose food</label><select id="foodSelect"><option value="">Select food</option></select>
+                    <label>Quantity (grams)</label><input type="number" id="foodQuantity" value="100" min="1">
+                    <button onclick="addFood()">Add to nutrition</button>
+                </div>
+                <div class="panel">
+                    <h3>AI food scanner</h3>
+                    <input type="file" id="foodImage" accept="image/*" capture="environment">
+                    <button onclick="analyzeFood()">Analyze food photo</button>
+                    <div id="cameraResult"></div>
+                    <div id="scanCorrection" class="correction hidden">
+                        <label>Food name</label><input id="scanName">
+                        <label>Possible ingredients</label><input id="scanIngredients">
+                        <div class="form-row">
+                            <div><label>Grams</label><input type="number" id="scanGrams"></div>
+                            <div><label>Calories</label><input type="number" id="scanCalories"></div>
+                            <div><label>Protein</label><input type="number" id="scanProtein"></div>
+                            <div><label>Carbs</label><input type="number" id="scanCarbs"></div>
+                            <div><label>Fat</label><input type="number" id="scanFat"></div>
+                        </div>
+                        <button onclick="saveScannedFood()">Correct & save</button>
+                    </div>
+                </div>
+            </div>
+            <div class="panel">
+                <h3>Today's food diary</h3>
+                <div class="table-wrap"><table><thead><tr><th>Food</th><th>Quantity</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th><th></th></tr></thead><tbody id="foodDiary"></tbody></table></div>
+            </div>
+        </section>
+
+        <section id="meal-planner">
+            <h2>Meal Planner</h2>
+            <div class="panel">
+                <div class="form-row">
+                    <div><label>Meal name</label><input id="mealName" placeholder="Chicken rice bowl"></div>
+                    <div><label>Meal type</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div>
+                    <div><label>Calories</label><input type="number" id="mealCalories"></div>
+                </div>
+                <label>Foods / ingredients</label><input id="mealFoods" placeholder="Chicken, rice, vegetables">
+                <button onclick="saveMeal()">Add planned meal</button>
+            </div>
+            <div id="mealList" class="card-grid"></div>
+        </section>
+
+        <section id="programs">
+            <h2>Workout Programs</h2>
+            <div class="program-grid">
+                <button onclick="selectProgram('Arnold Split')">Arnold Split</button>
+                <button onclick="selectProgram('Push Pull Legs')">Push / Pull / Legs</button>
+                <button onclick="selectProgram('One Muscle Per Day')">One Muscle / Day</button>
+                <button onclick="selectProgram('Upper Lower')">Upper / Lower</button>
+            </div>
+            <div class="panel"><h3 id="programTitle">Select your training program</h3><div id="programDays"></div></div>
+        </section>
+
+        <section id="custom-workout">
+            <h2>Custom Workout Builder</h2>
+            <div class="panel">
+                <div class="form-row">
+                    <div><label>Exercise name</label><input id="exerciseName" placeholder="Bench press"></div>
+                    <div><label>Sets</label><input type="number" id="exerciseSets" value="3"></div>
+                    <div><label>Reps</label><input type="number" id="exerciseReps" value="12"></div>
+                    <div><label>Weight (kg)</label><input type="number" id="exerciseWeight" value="20"></div>
+                </div>
+                <button onclick="saveExercise()">Add exercise</button>
+            </div>
+        </section>
+
+        <section id="exercise-library">
+            <h2>Exercise Library</h2>
+            <input id="exerciseSearch" placeholder="Search exercises..." oninput="renderExerciseLibrary()">
+            <div id="exerciseLibrary" class="card-grid"></div>
+        </section>
+
+        <section id="workout-history">
+            <h2>Workout History</h2>
+            <div class="panel" id="workoutHistory"></div>
+        </section>
+
+        <section id="measurements">
+            <h2>Body Measurements</h2>
+            <div class="panel">
+                <div class="form-row">
+                    <div><label>Waist (cm)</label><input type="number" id="waist"></div>
+                    <div><label>Chest (cm)</label><input type="number" id="chest"></div>
+                    <div><label>Hips (cm)</label><input type="number" id="hips"></div>
+                    <div><label>Arms (cm)</label><input type="number" id="arms"></div>
+                    <div><label>Thighs (cm)</label><input type="number" id="thighs"></div>
+                </div>
+                <button onclick="saveMeasurements()">Save measurements</button>
+            </div>
+            <div class="panel" id="measurementHistory"></div>
+        </section>
+
+        <section id="analytics">
+            <h2>Progress Analytics</h2>
+            <div class="content-grid">
+                <div class="panel"><h3>Weight history</h3><input type="number" id="bodyWeight" placeholder="Current weight in kg"><button onclick="saveWeight()">Save weight</button><canvas id="weightChart"></canvas></div>
+                <div class="panel"><h3>Daily calories burned</h3><input type="number" id="burnedCalories" placeholder="Calories burned"><input id="burnedDescription" placeholder="Activity"><button onclick="saveActivity()">Add activity</button><div id="activityHistory"></div></div>
+            </div>
+        </section>
+
+        <section id="wellness">
+            <h2>Water & Sleep Tracker</h2>
+            <div class="content-grid">
+                <div class="panel"><h3>Log water</h3><input type="number" id="waterAmount" value="250" placeholder="Amount in ml"><button onclick="saveWater()">Add water</button><h1 id="waterTotal">0 ml</h1></div>
+                <div class="panel"><h3>Log sleep</h3><input type="number" id="sleepHours" value="8" step="0.5" placeholder="Hours"><select id="sleepQuality"><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option></select><button onclick="saveSleep()">Save sleep</button><div id="sleepHistory"></div></div>
+            </div>
+        </section>
+
+        <section id="challenges">
+            <h2>Challenges & Achievements</h2>
+            <div id="achievementGrid" class="card-grid"></div>
+            <div class="panel">
+                <h3>Create a challenge</h3>
+                <div class="form-row">
+                    <div><label>Challenge name</label><input id="challengeName" placeholder="Run 20 km"></div>
+                    <div><label>Target</label><input id="challengeTarget" placeholder="20 km in 7 days"></div>
+                    <div><label>Progress (%)</label><input type="number" id="challengeProgress" value="0" min="0" max="100"></div>
+                </div>
+                <button onclick="createChallenge()">Create challenge</button>
+            </div>
+            <div id="challengeList" class="card-grid"></div>
+        </section>
+
+        <section id="social">
+            <h2>Social Community</h2>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Create a post</h3>
+                    <input id="socialPostText" placeholder="Share a workout or achievement...">
+                    <button onclick="createPost()">Share update</button>
+                </div>
+                <div class="panel">
+                    <h3>Add friend</h3>
+                    <input id="friendName" placeholder="Athlete name">
+                    <button onclick="addFriend()">Follow athlete</button>
+                </div>
+            </div>
+            <div class="panel">
+                <h3>Create fitness group</h3>
+                <input id="groupName" placeholder="Group name">
+                <input id="groupDescription" placeholder="Group description">
+                <button onclick="createGroup()">Create group</button>
+            </div>
+            <div class="content-grid">
+                <div class="panel"><h3>Community feed</h3><div id="socialFeed"></div></div>
+                <div class="panel"><h3>Friends & athletes</h3><div id="friendList"></div></div>
+            </div>
+            <div class="panel"><h3>Fitness groups</h3><div id="groupList" class="card-grid"></div></div>
+        </section>
+
+        <section id="muscles">
+            <h2>Muscle Anatomy Map</h2>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Choose a muscle group</h3>
+                    <p class="safety-note">Interactive original muscle-group selector. A third-party 3D model is not bundled; use a model only if you have the appropriate license.</p>
+                    <div id="muscleMap" class="muscle-map">
+                        <svg class="anatomy-svg" viewBox="0 0 300 450" role="img" aria-label="Interactive human muscle group diagram">
+                            <circle class="anatomy-base" cx="150" cy="40" r="25"></circle>
+                            <path class="anatomy-base anatomy-region" data-muscle="Back" onclick="selectMuscle('Back')" d="M126 76 Q150 68 174 76 L196 99 L185 177 L175 225 L125 225 L115 177 L104 99 Z" aria-label="Back muscle group"></path>
+                            <path class="anatomy-limb" d="M111 94 Q91 104 82 139 L68 205 M189 94 Q209 104 218 139 L232 205"></path>
+                            <path class="anatomy-limb" d="M139 211 L132 300 L127 414 M161 211 L168 300 L173 414"></path>
+                            <circle class="anatomy-region" data-muscle="Shoulders" onclick="selectMuscle('Shoulders')" cx="112" cy="101" r="19" aria-label="Shoulders"></circle>
+                            <circle class="anatomy-region" data-muscle="Shoulders" onclick="selectMuscle('Shoulders')" cx="188" cy="101" r="19" aria-label="Shoulders"></circle>
+                            <path class="anatomy-region" data-muscle="Chest" onclick="selectMuscle('Chest')" d="M119 111 Q150 100 181 111 L175 151 Q150 160 125 151 Z" aria-label="Chest"></path>
+                            <path class="anatomy-region anatomy-region-line" data-muscle="Arms" onclick="selectMuscle('Arms')" d="M91 125 L77 181 M209 125 L223 181"></path>
+                            <path class="anatomy-region" data-muscle="Core" onclick="selectMuscle('Core')" d="M126 158 L174 158 L170 214 L130 214 Z" aria-label="Core"></path>
+                            <path class="anatomy-region anatomy-region-line" data-muscle="Legs" onclick="selectMuscle('Legs')" d="M137 225 L132 299 L127 414 M163 225 L168 299 L173 414"></path>
+                        </svg>
+                        <div class="muscle-controls">
+                            <button class="muscle-chip" data-muscle="Chest" onclick="selectMuscle('Chest')">Chest</button>
+                            <button class="muscle-chip" data-muscle="Shoulders" onclick="selectMuscle('Shoulders')">Shoulders</button>
+                            <button class="muscle-chip" data-muscle="Back" onclick="selectMuscle('Back')">Back</button>
+                            <button class="muscle-chip" data-muscle="Arms" onclick="selectMuscle('Arms')">Arms</button>
+                            <button class="muscle-chip" data-muscle="Legs" onclick="selectMuscle('Legs')">Legs</button>
+                            <button class="muscle-chip" data-muscle="Core" onclick="selectMuscle('Core')">Core</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel"><h3 id="muscleTitle">Muscle exercises</h3><div id="muscleExercises"></div></div>
+            </div>
+        </section>
+
+        <section id="recovery">
+            <h2>Smart Recovery & Readiness</h2>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Daily readiness check</h3>
+                    <label>Sleep duration (hours)</label><input type="number" id="recoverySleep" value="8" step="0.5">
+                    <label>Muscle soreness (1–10)</label><input type="number" id="recoverySoreness" value="3" min="1" max="10">
+                    <label>Energy level (1–10)</label><input type="number" id="recoveryEnergy" value="8" min="1" max="10">
+                    <button onclick="saveRecovery()">Calculate readiness</button>
+                </div>
+                <div class="panel"><h3>Readiness & recovery</h3><div id="readinessResult" class="coach-answer">Complete today's check-in.</div></div>
+            </div>
+        </section>
+
+        <section id="gym">
+            <h2>Gym Management</h2>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Member registration</h3>
+                    <input id="gymMemberName" placeholder="Member name">
+                    <input type="date" id="gymMembershipExpiry">
+                    <button onclick="registerMember()">Register member</button>
+                    <div id="gymMembers"></div>
+                </div>
+                <div class="panel">
+                    <h3>Class / equipment record</h3>
+                    <input id="gymClassName" placeholder="Class or equipment name">
+                    <input type="datetime-local" id="gymClassTime">
+                    <button onclick="addGymRecord()">Save record</button>
+                    <div id="gymRecords"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools">
+            <h2>Smart Training Tools</h2>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Workout music mode</h3>
+                    <label>Session mood</label>
+                    <select id="musicMood"><option>Focus</option><option>High energy</option><option>Calm</option><option>Power</option></select>
+                    <label>Choose local audio</label><input id="musicFiles" type="file" accept="audio/*" multiple>
+                    <button onclick="buildPlaylist()">Build playlist</button>
+                    <div id="playlist"></div>
+                </div>
+                <div class="panel">
+                    <h3>Gym crowd indicator</h3>
+                    <p>Member check-ins at this gym: <strong id="gymCrowd">0</strong></p>
+                    <button onclick="checkInGym()">Check in</button>
+                    <button class="secondary-button" onclick="checkOutGym()">Check out</button>
+                    <small>Count includes active check-ins from this app's gym members; check-ins expire after 12 hours.</small>
+                </div>
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Workout voice assistant</h3>
+                    <p id="voiceStatus">Voice commands work in supported browsers with microphone permission.</p>
+                    <button onclick="startVoiceAssistant()">Start listening</button>
+                    <button class="secondary-button" onclick="stopVoiceAssistant()">Stop</button>
+                    <p>Try: “Record 10 reps at 40 kg” or “Start my next set”.</p>
+                </div>
+                <div class="panel">
+                    <h3>Exercise form camera</h3>
+                    <video id="formCamera" autoplay muted playsinline></video>
+                    <p class="safety-note">Camera preview only. This prototype does not analyze pose or verify safe form. Use a qualified coach for technique guidance.</p>
+                    <button onclick="startFormCamera()">Start camera preview</button>
+                    <button class="secondary-button" onclick="stopFormCamera()">Stop camera</button>
+                </div>
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Equipment photo helper</h3>
+                    <input type="file" id="equipmentPhoto" accept="image/*" capture="environment">
+                    <button onclick="identifyEquipment()">Suggest exercises</button>
+                    <div id="equipmentSuggestions"></div>
+                    <small>Suggestions are estimates; confirm equipment setup before use.</small>
+                </div>
+                <div class="panel">
+                    <h3>Recipe ideas</h3>
+                    <textarea id="recipeIngredients" placeholder="Enter ingredients you have, e.g. eggs, spinach, rice"></textarea>
+                    <button onclick="createRecipeIdeas()">Suggest recipes</button>
+                    <div id="recipeIdeas"></div>
+                </div>
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Weekly grocery list</h3>
+                    <button onclick="generateShoppingList()">Generate from meal plan</button>
+                    <ul id="shoppingList"></ul>
+                </div>
+                <div class="panel">
+                    <h3>Fitness budget planner</h3>
+                    <label>Weekly meal cost</label><input type="number" id="mealBudget" value="0" min="0">
+                    <label>Weekly supplements cost</label><input type="number" id="supplementBudget" value="0" min="0">
+                    <button onclick="calculateBudget()">Estimate budget</button>
+                    <p id="budgetEstimate">Enter your costs for a weekly and monthly estimate.</p>
+                </div>
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Travel workout mode</h3>
+                    <label>Available time</label>
+                    <select id="travelMinutes"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option></select>
+                    <button onclick="createTravelWorkout()">Build no-equipment workout</button>
+                    <div id="travelWorkout"></div>
+                </div>
+                <div class="panel">
+                    <h3>Injury-aware alternatives</h3>
+                    <label>Movement limitation / area</label>
+                    <select id="injuryArea"><option value="knee">Knee discomfort</option><option value="shoulder">Shoulder discomfort</option><option value="back">Back discomfort</option></select>
+                    <button onclick="suggestAlternatives()">Show cautious alternatives</button>
+                    <div id="injurySuggestions"></div>
+                    <small class="safety-note">Stop if pain worsens and consult a qualified health professional. These are general options, not medical advice.</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap">
+            <h2>Development Roadmap</h2>
+            <div class="roadmap" id="roadmapList"></div>
+        </section>
+
+        <section id="settings">
+            <h2>Settings & Profile</h2>
+            <div class="panel">
+                <div class="form-row">
+                    <div><label>Name</label><input id="profileName" value="Ahmed Refaat"></div>
+                    <div><label>Fitness goal</label><input id="profileGoal" value="Build muscle"></div>
+                    <div><label>Level</label><select id="profileLevel"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+                </div>
+                <div class="form-row">
+                    <div><label>Calories target</label><input type="number" id="targetCalories" value="2500"></div>
+                    <div><label>Protein target</label><input type="number" id="targetProtein" value="150"></div>
+                    <div><label>Carbs target</label><input type="number" id="targetCarbs" value="250"></div>
+                    <div><label>Fat target</label><input type="number" id="targetFat" value="70"></div>
+                    <div><label>Water target (ml)</label><input type="number" id="targetWater" value="2500"></div>
+                    <div><label>Target weight (kg)</label><input type="number" id="targetWeight" value="70"></div>
+                </div>
+                <button onclick="saveSettings()">Save profile & targets</button>
+            </div>
+        </section>
+
+        <footer>Fitness Tracking System © 2026 | Developed by Ahmed Refaat</footer>
+    </main>
+</div>
+<script src="./script.js"></script>
+</body>
+</html>
